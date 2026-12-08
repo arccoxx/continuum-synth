@@ -113,3 +113,17 @@ conversion so hashes match on every OS.
 ## License
 
 Code: MIT. `continuum/data/numberbatch_mini.txt`: CC BY-SA 4.0 (ConceptNet Numberbatch).
+
+
+## Speech rendering (intelligible speech from the symbolic stream)
+
+`continuum.speech` converts phoneme + timing output into spoken audio (distinct from `sonify_text`, which is structural sonification):
+**Path A** `continuum.speech.formant`: deterministic Klatt cascade/parallel formant synthesizer;
+**Path B** `continuum.speech.fitted`: Path A prior + corrections fitted to a public-domain LJSpeech subset by residual error inversion,
+rendered with an LPC-cepstral vocoder. Spec: `docs/specs/speech-rendering-layer.md`; measurements and an honest comparison:
+`docs/speech-rendering-comparison.md`; data/licences: `docs/DATASETS.md`.
+
+```bash
+python demos/render_speech.py        # demo-output/speech_path_a_formant.wav, speech_path_b_fitted.wav
+pytest -q tests/speech               # optional ASR tests need faster-whisper; dataset tests need LJSPEECH_DIR
+```

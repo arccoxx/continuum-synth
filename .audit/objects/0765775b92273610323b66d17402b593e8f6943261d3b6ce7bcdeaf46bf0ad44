@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuum-synth"
+version = "0.1.0"
+description = "GPU time-synthesis music + symbolic language system on one shared discrete-continual interface"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Aidan Collins (arccoxx)"}]
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+phonetics = ["pronouncing>=0.2"]
+speech = ["scipy>=1.9", "pronouncing>=0.2"]
+speech-asr = ["faster-whisper>=1.0", "vosk>=0.3.45"]
+test = ["pytest>=7", "pronouncing>=0.2", "scipy>=1.9"]
+cuda-cupy = ["cupy-cuda12x>=13.4"]
+cuda-torch = ["torch>=2.7"]
+
+[tool.setuptools.packages.find]
+include = ["continuum*"]
+
+[tool.setuptools.package-data]
+continuum = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

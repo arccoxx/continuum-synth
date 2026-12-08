@@ -1,0 +1,83 @@
+{
+ "n_train_frames": 755802,
+ "n_held_frames": 109455,
+ "n_train_clips": 634,
+ "n_held_clips": 96,
+ "cep": {
+  "sse_per_sweep": [
+   332.1864049029521,
+   145.71181464125027,
+   143.7888651998495,
+   143.6169172154747,
+   143.54615016844676,
+   143.50517107370953,
+   143.47674878954308
+  ],
+  "heldout_per_sweep": [
+   326.00525491048387,
+   148.03465710117388,
+   146.27110447304506,
+   146.22510948247697,
+   146.23447321944542,
+   146.24608904169918,
+   146.2539687169226
+  ],
+  "halt": "fixed_point",
+  "sweeps": 6,
+  "rejected": 0,
+  "heldout_lsd_db_prior": 16.56931740888122,
+  "heldout_lsd_db_fitted": 10.885666524366002,
+  "heldout_lsd_db_median_prior": 15.112081791906157,
+  "heldout_lsd_db_median_fitted": 9.517043892463787,
+  "train_lsd_db_fitted": 11.978178024622236,
+  "train_lsd_db_prior": 18.225981589559233,
+  "heldout_lsd_db_fitted_low12": 11.042463302661497,
+  "heldout_shape_lsd_db_prior": 8.899548022214892,
+  "heldout_shape_lsd_db_fitted": 6.781880504208049
+ },
+ "voicing": {
+  "sse_per_sweep": [
+   0.09797972725159694,
+   0.07557120687121777,
+   0.07505562307880566,
+   0.07498796391579547,
+   0.07495792732289876,
+   0.07493914434240259,
+   0.07492551222081706
+  ],
+  "halt": "fixed_point",
+  "heldout_mae_prior": 0.17164462804794312,
+  "heldout_mae_fitted": 0.18157696987555022,
+  "heldout_vuv_acc_prior": 0.8636700013704262,
+  "heldout_vuv_acc_fitted": 0.8590470969804943
+ },
+ "duration": {
+  "sse_per_sweep": [
+   0.22554700383560047,
+   0.1436021070610759,
+   0.1435829116721098
+  ],
+  "halt": "fixed_point",
+  "heldout_mae_ms_prior": 37.429161071777344,
+  "heldout_mae_ms_fitted": 27.800954373987597,
+  "heldout_total_len_err_pct_prior": 19.89436149597168,
+  "heldout_total_len_err_pct_fitted": 4.874175859388527,
+  "caveat": "targets are DTW-aligned durations, which are biased toward the prior durations"
+ },
+ "f0": {
+  "sse_per_sweep": [
+   0.12885691087707657,
+   0.1229095522465896,
+   0.12290619638325517
+  ],
+  "halt": "fixed_point",
+  "heldout_rmse_semitones_prior": 6.154200611156193,
+  "heldout_rmse_semitones_fitted": 6.022236132756804,
+  "note": "residual includes the speaker's within-utterance variation that text cannot predict"
+ },
+ "model_path": "continuum/speech/fitted/ljspeech_fit.npz",
+ "model_bytes": 96223,
+ "learned_float_parameters": 27842,
+ "train_clip_ids_file": "docs/speech_fit_train_ids.json",
+ "fit_seconds": 14.2
+}
