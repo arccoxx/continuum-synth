@@ -1,0 +1,57 @@
+{
+ "host": {
+  "python": "3.13.5",
+  "cpu_count": 8,
+  "machine": "x86_64"
+ },
+ "latency": {
+  "A_rtf": 0.03634239186047292,
+  "B_rtf": 0.06753095872090178,
+  "A_prior_rtf": 0.03639986894764142,
+  "note": "wall-clock render time / audio duration, single process, numpy/scipy on CPU, model already loaded"
+ },
+ "formant_error_pct": {
+  "mean_F1": 1.4760061450632946,
+  "mean_F2": 0.5695435793648653,
+  "mean_F3": 0.5971458821465044,
+  "max": 3.831362394157395
+ },
+ "heldout_sentences": 25,
+ "spectral_distance_db_vs_heldout_real_dtw": {
+  "A": {
+   "full_lsd": 17.618175046430583,
+   "shape_lsd": 9.066896431696962
+  },
+  "A_prior_LJvoice": {
+   "full_lsd": 16.306390892827757,
+   "shape_lsd": 8.930577130770649
+  },
+  "B": {
+   "full_lsd": 14.43161005297028,
+   "shape_lsd": 9.023531140431595
+  }
+ },
+ "asr_whisper": {
+  "heldout_real_audio": 0.08268831168831169,
+  "heldout_A": 0.5507720057720058,
+  "heldout_A_prior_LJvoice": 0.7428730158730158,
+  "heldout_B": 0.4962395382395382,
+  "fresh_A": 0.3344246031746032,
+  "fresh_A_prior_LJvoice": 0.5728174603174603,
+  "fresh_B": 0.4402777777777779,
+  "demo_sentence": {
+   "A": "i miss a river of sound and liquor sound clock and sounds like it",
+   "B": "try to miss a riverboat sound with a black or a sand plant to fill some light"
+  },
+  "demo_sentence_wer": {
+   "A": 0.75,
+   "B": 1.0
+  },
+  "model": "faster-whisper tiny.en int8 (CPU), WER capped at 1.0 per utterance, lower-cased punctuation-free"
+ },
+ "asr_vosk_small": {
+  "fresh_A": 0.8340277777777777,
+  "fresh_B": 0.8136904761904761,
+  "heldout_real_audio": 0.0685930735930736
+ }
+}
