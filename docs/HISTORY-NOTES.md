@@ -18,3 +18,11 @@ After checking, `scipy` stays in the `test` dependencies because the speech code
 (`scipy.signal.lfilter`, `scipy.linalg.solve_toeplitz`, `scipy.sparse`, `scipy.io.wavfile`), and
 `tests/speech/conftest.py` skips the whole speech suite when it is missing. The reason is documented in a
 comment in `pyproject.toml`.
+
+## 2026-12-09: first code-level link to pure-symbolic-lm
+
+Until this date `continuum-synth` and `pure-symbolic-lm` did not use each other's code. This repository
+mentioned `pure-symbolic-lm` in `continuum/speech/fitted/fit.py` and `docs/speech-rendering-comparison.md`
+("mirrors the loop"), and `pure-symbolic-lm` did not mention this repository at all. `continuum/reservoir/`
+now imports `pslm.reservoir.substrate` from a pinned commit. The first measurement and what it showed are
+in `docs/RESERVOIR_LINK.md`. Committed directly on `main`, with no branch and no pull request.

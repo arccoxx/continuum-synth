@@ -127,3 +127,28 @@ rendered with an LPC-cepstral vocoder. Spec: `docs/specs/speech-rendering-layer.
 python demos/render_speech.py        # demo-output/speech_path_a_formant.wav, speech_path_b_fitted.wav
 pytest -q tests/speech               # optional ASR tests need faster-whisper; dataset tests need LJSPEECH_DIR
 ```
+
+
+## Reservoir link to pure-symbolic-lm (added 2026-12-09)
+
+`continuum.reservoir` imports the integer reservoir from
+[`arccoxx/pure-symbolic-lm`](https://github.com/arccoxx/pure-symbolic-lm) (pinned to one commit in
+`pyproject.toml`) and drives it with a signal read through `Codec.discretize`. This is the first
+code-level connection between the two repositories; earlier mentions were comments and documents.
+
+On per-sample waveform classification (sine, saw, square, triangle; chance 0.250; five seeds):
+
+| method | mean accuracy |
+|---|---:|
+| pslm integer reservoir (imported) | 0.250 |
+| textbook echo-state network, same size | 0.801 |
+| delay line plus squares, no reservoir | 0.499 |
+
+The link runs, and it shows that the pslm reservoir does not yet work as a reservoir: it never
+forgets its starting state. The measurement, the cause, and the two changes that would fix it are in
+[docs/RESERVOIR_LINK.md](docs/RESERVOIR_LINK.md).
+
+```bash
+pip install -e ".[test]"                  # installs the pinned pslm on Python >= 3.11
+python tools/bench_reservoir.py           # prints the table above
+```
