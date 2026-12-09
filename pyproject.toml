@@ -24,8 +24,8 @@ speech-asr = ["faster-whisper>=1.0", "vosk>=0.3.45"]
 # integer reservoir (pslm.reservoir.substrate) instead of copying it. pslm needs Python >= 3.11,
 # so on 3.10 the link is not installed and tests/test_reservoir_link.py skips the pslm tests.
 test = ["pytest>=7", "pronouncing>=0.2", "scipy>=1.9",
-        "pslm @ git+https://github.com/arccoxx/pure-symbolic-lm@c32e1d52786453ab37ce307bbbbe1b22a910708e ; python_version >= '3.11'"]
-link = ["pslm @ git+https://github.com/arccoxx/pure-symbolic-lm@c32e1d52786453ab37ce307bbbbe1b22a910708e ; python_version >= '3.11'"]
+        "pslm @ git+https://github.com/arccoxx/pure-symbolic-lm@67527e7504663f843344268e2ae211d37c5a81ff ; python_version >= '3.11'"]
+link = ["pslm @ git+https://github.com/arccoxx/pure-symbolic-lm@67527e7504663f843344268e2ae211d37c5a81ff ; python_version >= '3.11'"]
 cuda-cupy = ["cupy-cuda12x>=13.4"]
 cuda-torch = ["torch>=2.7"]
 

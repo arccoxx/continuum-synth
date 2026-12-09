@@ -1,7 +1,8 @@
 {
   "chance": 0.25,
-  "pslm_commit": "c32e1d52786453ab37ce307bbbbe1b22a910708e",
+  "pslm_commit": "67527e7504663f843344268e2ae211d37c5a81ff",
   "pslm_reservoir_sha256": "5c45ffdd7b6b8b2fff7cd1de9e2c18f4135c8aa03635350f588bac022731f9e6",
+  "pslm_reservoir_v2_sha256": "8aee7f590828184ef142b2cd5faf5aa96e1652f98fc1c49aef42f0af6efe9950",
   "runs": [
     {
       "chance": 0.25,
@@ -20,6 +21,13 @@
         "1000": 47
       },
       "pslm_reservoir": 0.249375,
+      "pslm_reservoir_v2": 0.9445,
+      "pslm_v2_forgetting": {
+        "1": 3047,
+        "10": 674,
+        "100": 0,
+        "1000": 0
+      },
       "samples_test": 24000,
       "samples_train": 24000,
       "seed": 0,
@@ -43,6 +51,13 @@
         "1000": 48
       },
       "pslm_reservoir": 0.24820833333333334,
+      "pslm_reservoir_v2": 0.9129166666666667,
+      "pslm_v2_forgetting": {
+        "1": 3449,
+        "10": 692,
+        "100": 0,
+        "1000": 0
+      },
       "samples_test": 24000,
       "samples_train": 24000,
       "seed": 1,
@@ -66,6 +81,13 @@
         "1000": 47
       },
       "pslm_reservoir": 0.25033333333333335,
+      "pslm_reservoir_v2": 0.8581666666666666,
+      "pslm_v2_forgetting": {
+        "1": 3099,
+        "10": 710,
+        "100": 0,
+        "1000": 0
+      },
       "samples_test": 24000,
       "samples_train": 24000,
       "seed": 2,
@@ -89,6 +111,13 @@
         "1000": 48
       },
       "pslm_reservoir": 0.24954166666666666,
+      "pslm_reservoir_v2": 0.944375,
+      "pslm_v2_forgetting": {
+        "1": 3234,
+        "10": 726,
+        "100": 0,
+        "1000": 0
+      },
       "samples_test": 24000,
       "samples_train": 24000,
       "seed": 3,
@@ -112,6 +141,13 @@
         "1000": 48
       },
       "pslm_reservoir": 0.25304166666666666,
+      "pslm_reservoir_v2": 0.8982083333333334,
+      "pslm_v2_forgetting": {
+        "1": 3493,
+        "10": 717,
+        "100": 0,
+        "1000": 0
+      },
       "samples_test": 24000,
       "samples_train": 24000,
       "seed": 4,
@@ -141,6 +177,11 @@
       "max": 0.25304166666666666,
       "mean": 0.2501,
       "min": 0.24820833333333334
+    },
+    "pslm_reservoir_v2": {
+      "max": 0.9445,
+      "mean": 0.9116333333333333,
+      "min": 0.8581666666666666
     },
     "textbook_esn": {
       "max": 0.893625,

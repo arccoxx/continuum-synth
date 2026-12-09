@@ -26,3 +26,10 @@ mentioned `pure-symbolic-lm` in `continuum/speech/fitted/fit.py` and `docs/speec
 ("mirrors the loop"), and `pure-symbolic-lm` did not mention this repository at all. `continuum/reservoir/`
 now imports `pslm.reservoir.substrate` from a pinned commit. The first measurement and what it showed are
 in `docs/RESERVOIR_LINK.md`. Committed directly on `main`, with no branch and no pull request.
+
+## 2026-12-09: repinned to pure-symbolic-lm 67527e7 (reservoir version 2)
+
+`pyproject.toml` now pins `pslm` to `67527e7504663f843344268e2ae211d37c5a81ff`, which adds
+`pslm/reservoir/substrate_v2.py`. `continuum/reservoir/` imports both versions. On the waveform task
+version 1 scores 0.250 and version 2 scores 0.912 (five seeds, chance 0.250). The first measurement in
+`docs/RESERVOIR_LINK.md` is kept as written; the update is appended to it.

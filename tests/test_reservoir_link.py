@@ -93,6 +93,27 @@ def test_logged_benchmark_reproduces_for_seed_zero():
     fresh = run_task(seed=0)
     # The integer reservoir is exact. The float methods get a small tolerance for BLAS differences.
     assert fresh["pslm_forgetting"] == {int(k): v for k, v in logged["pslm_forgetting"].items()}
-    for method in ("pslm_reservoir", "textbook_esn", "delay_line", "delay_line_squared"):
+    assert fresh["pslm_v2_forgetting"] == {int(k): v for k, v in logged["pslm_v2_forgetting"].items()}
+    assert report["pslm_reservoir_v2_sha256"] == drive.pslm_v2_reservoir(48, 0).sha256()
+    for method in ("pslm_reservoir", "pslm_reservoir_v2", "textbook_esn", "delay_line", "delay_line_squared"):
         assert abs(fresh[method] - logged[method]) < 0.02, method
     assert abs(fresh["pslm_reservoir"] - 0.25) < 0.03
+    assert fresh["pslm_reservoir_v2"] > 0.8
+
+
+@needs_pslm
+def test_version_2_is_imported_forgets_its_start_and_reads_levels_as_numbers():
+    res = drive.pslm_v2_reservoir(48, 0)
+    assert type(res).__module__ == "pslm.reservoir.substrate_v2"
+    assert res.learned_parameters() == 0
+    # Codec levels (2k+1)/K - 1 in fixed point: evenly spaced, symmetric, inside [-4096, 4096].
+    fixed = drive.level_to_fixed(range(ALPHABET), ALPHABET)
+    assert fixed == sorted(fixed) and fixed[0] == -fixed[-1] and abs(fixed[0]) < 4096
+    assert len({b - a for a, b in zip(fixed, fixed[1:])}) == 1
+    symbols = Codec(ALPHABET, 1).discretize(make_stream(2000, 60)[0])
+    curve = drive.forgetting_curve_pslm_v2(symbols, ALPHABET, 48, 0)
+    assert curve[1] > 1000          # the two starts begin far apart
+    assert curve[100] <= 2          # and agree to within 2 counts in 4096
+    assert curve[1000] <= 2
+    states = drive.pslm_v2_states(symbols[:300], ALPHABET, 48, 0)
+    assert states.shape == (300, 48) and np.all(np.abs(states) <= 1.0)

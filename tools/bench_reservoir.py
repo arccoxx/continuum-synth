@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from continuum.reservoir import drive, run_task  # noqa: E402
 
 SEEDS = (0, 1, 2, 3, 4)
-METHODS = ("pslm_reservoir", "textbook_esn", "delay_line", "delay_line_squared")
+METHODS = ("pslm_reservoir", "pslm_reservoir_v2", "textbook_esn", "delay_line", "delay_line_squared")
 
 
 def pslm_pin() -> str:
@@ -44,6 +44,7 @@ def main(argv=None) -> int:
         "chance": 0.25,
         "pslm_commit": pslm_pin(),
         "pslm_reservoir_sha256": drive.pslm_reservoir(48, 0).sha256(),
+        "pslm_reservoir_v2_sha256": drive.pslm_v2_reservoir(48, 0).sha256(),
         "seeds": list(SEEDS),
         "summary": summary,
         "runs": runs,
@@ -53,6 +54,7 @@ def main(argv=None) -> int:
         s = summary[m]
         print(f"{m:22s} {s['mean']:6.3f} {s['min']:6.3f} {s['max']:6.3f}")
     print("pslm reservoir, units still differing between two starts:", runs[0]["pslm_forgetting"])
+    print("pslm reservoir v2, largest state difference in counts of 4096:", runs[0]["pslm_v2_forgetting"])
     print("textbook ESN, largest state difference between two starts:", runs[0]["esn_forgetting"])
     if a.write:
         out = ROOT / "docs" / "reservoir_benchmark.json"

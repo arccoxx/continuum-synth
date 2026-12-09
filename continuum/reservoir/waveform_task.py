@@ -81,6 +81,9 @@ def run_task(seed: int = 0, size: int = 48, segments: int = 60, include_pslm: bo
         result["pslm_reservoir"] = score(drive.pslm_states(train_sym, size, seed),
                                          drive.pslm_states(test_sym, size, seed))
         result["pslm_forgetting"] = drive.forgetting_curve_pslm(test_sym, size, seed)
+        result["pslm_reservoir_v2"] = score(drive.pslm_v2_states(train_sym, ALPHABET, size, seed),
+                                            drive.pslm_v2_states(test_sym, ALPHABET, size, seed))
+        result["pslm_v2_forgetting"] = drive.forgetting_curve_pslm_v2(test_sym, ALPHABET, size, seed)
     result["esn_forgetting"] = drive.forgetting_curve_esn(test_lev, size, seed)
     result["samples_train"] = int(train_y.size)
     result["samples_test"] = int(test_y.size)

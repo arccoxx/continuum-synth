@@ -152,3 +152,19 @@ forgets its starting state. The measurement, the cause, and the two changes that
 pip install -e ".[test]"                  # installs the pinned pslm on Python >= 3.11
 python tools/bench_reservoir.py           # prints the table above
 ```
+
+
+### Update, 2026-12-09: reservoir version 2
+
+Both faults were fixed in `pure-symbolic-lm` as a second substrate (`pslm/reservoir/substrate_v2.py`),
+and this repository is repinned to it. Same test, same five seeds:
+
+| method | mean accuracy |
+|---|---:|
+| pslm reservoir, version 1 | 0.250 |
+| pslm reservoir, version 2 | 0.912 |
+| textbook echo-state network, same size, untuned | 0.801 |
+
+Version 2 forgets its start within 100 steps. Its settings were chosen on separate development seeds;
+the textbook network was not tuned, so the comparison shows that version 2 works, not that it is better.
+Details and the limits are at the end of [docs/RESERVOIR_LINK.md](docs/RESERVOIR_LINK.md).

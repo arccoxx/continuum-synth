@@ -17,11 +17,15 @@ import numpy as np
 
 try:  # the cross-repo link; needs Python >= 3.11 (pslm's own requirement)
     from pslm.reservoir.spec import make_spec as _pslm_make_spec
+    from pslm.reservoir.spec import make_spec_v2 as _pslm_make_spec_v2
     from pslm.reservoir.substrate import Reservoir as _PslmReservoir
+    from pslm.reservoir.substrate_v2 import ONE as _PSLM_ONE
+    from pslm.reservoir.substrate_v2 import ReservoirV2 as _PslmReservoirV2
     PSLM_AVAILABLE = True
 except ImportError:  # pragma: no cover - exercised only where pslm cannot be installed
-    _pslm_make_spec = None
-    _PslmReservoir = None
+    _pslm_make_spec = _pslm_make_spec_v2 = None
+    _PslmReservoir = _PslmReservoirV2 = None
+    _PSLM_ONE = 4096
     PSLM_AVAILABLE = False
 
 
@@ -48,6 +52,29 @@ def pslm_states(symbols, size: int = 48, seed: int = 0) -> np.ndarray:
         state = res.step(state, str(int(s)))
         out[i] = state
     return out / clip
+
+
+def pslm_v2_reservoir(size: int = 48, seed: int = 0):
+    """Version 2 of the pslm reservoir (saturating, contracting, numeric input), its own settings."""
+    _need_pslm()
+    return _PslmReservoirV2.generate(_pslm_make_spec_v2(size, seed))
+
+
+def level_to_fixed(symbols, alphabet_size: int) -> list:
+    """Codec level of each symbol, (2k+1)/K - 1, as an integer in pslm fixed point (ONE = 1.0)."""
+    return [((2 * int(k) + 1) * _PSLM_ONE) // alphabet_size - _PSLM_ONE for k in np.asarray(symbols, dtype=np.int64)]
+
+
+def pslm_v2_states(symbols, alphabet_size: int, size: int = 48, seed: int = 0) -> np.ndarray:
+    """State after each symbol, driven through the numeric input, scaled to [-1, 1]."""
+    res = pslm_v2_reservoir(size, seed)
+    state = res.zeros()
+    values = level_to_fixed(symbols, alphabet_size)
+    out = np.empty((len(values), size), dtype=np.float64)
+    for i, value in enumerate(values):
+        state = res.step_value(state, value)
+        out[i] = state
+    return out / float(_PSLM_ONE)
 
 
 def _esn_weights(size: int, seed: int, spectral_radius: float):
@@ -107,3 +134,19 @@ def forgetting_curve_esn(levels, size: int = 48, seed: int = 0, checkpoints=CHEC
     a = esn_states(levels, size, seed)
     b = esn_states(levels, size, seed, start=rng.uniform(-1.0, 1.0, size))
     return {i: float(np.max(np.abs(a[i - 1] - b[i - 1]))) for i in checkpoints if i <= levels.size}
+
+
+def forgetting_curve_pslm_v2(symbols, alphabet_size: int, size: int = 48, seed: int = 0,
+                             checkpoints=CHECKPOINTS) -> dict:
+    """Largest state difference between two starts, in fixed-point counts (4096 = 1.0)."""
+    res = pslm_v2_reservoir(size, seed)
+    rng = np.random.default_rng(seed + 7919)
+    a = res.zeros()
+    b = tuple(int(v) for v in rng.integers(-_PSLM_ONE, _PSLM_ONE + 1, size))
+    curve = {}
+    for i, value in enumerate(level_to_fixed(symbols, alphabet_size), 1):
+        a = res.step_value(a, value)
+        b = res.step_value(b, value)
+        if i in checkpoints:
+            curve[i] = max(abs(x - y) for x, y in zip(a, b))
+    return curve
